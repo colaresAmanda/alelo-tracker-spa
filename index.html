@@ -14,8 +14,33 @@
             theme: {
                 extend: {
                     colors: {
-                        father: '#2563EB',
-                        son: '#0D9488',
+                        primary: {
+                            50: '#f5f7fe',
+                            100: '#e8ecfd',
+                            200: '#d4dcfb',
+                            300: '#b8c5f8',
+                            400: '#A0B4F2',
+                            500: '#8D9CF2',
+                            600: '#6b7ce8',
+                            700: '#5563d4',
+                            800: '#4651b0',
+                            900: '#3d478c',
+                        },
+                        accent: {
+                            50: '#f4fbf1',
+                            100: '#e6f7df',
+                            200: '#cfefc3',
+                            300: '#B5F299',
+                            400: '#A1D991',
+                            500: '#82c76a',
+                            600: '#65a04f',
+                            700: '#507d40',
+                            800: '#426336',
+                            900: '#37522e',
+                        },
+                        dark: '#262526',
+                        father: '#8D9CF2',
+                        son: '#A1D991',
                     }
                 }
             }
@@ -144,14 +169,14 @@
 <body class="bg-gray-50">
     <div id="app" class="min-h-screen w-full">
         <!-- Header -->
-        <header class="bg-gradient-to-r from-gray-800 to-gray-900 text-white p-2 lg:p-3 sticky top-0 z-50 shadow-lg will-change-transform">
+        <header class="bg-gradient-to-r from-dark to-primary-900 text-white p-2 lg:p-3 sticky top-0 z-50 shadow-lg will-change-transform">
             <div class="max-w-7xl mx-auto w-full">
                 <!-- Desktop: Single row -->
                 <div class="hidden lg:flex items-center justify-between gap-4">
                     <h1 class="text-lg font-bold whitespace-nowrap">💳 Alelo Tracker</h1>
                     
                     <!-- Profile Switcher (inline) -->
-                    <div class="flex-1 max-w-xs bg-gray-700 rounded-full p-0.5 flex gap-0.5">
+                    <div class="flex-1 max-w-xs bg-primary-900 bg-opacity-50 rounded-full p-0.5 flex gap-0.5">
                         <button id="fatherBtn" class="profile-btn flex-1 py-1.5 px-3 rounded-full text-sm font-semibold transition">
                             <span id="fatherLabel">Father</span>
                         </button>
@@ -204,7 +229,7 @@
                         </div>
                     </div>
                     <!-- Profile Switcher (full width on mobile) -->
-                    <div class="bg-gray-700 rounded-full p-0.5 flex gap-0.5">
+                    <div class="bg-primary-900 bg-opacity-50 rounded-full p-0.5 flex gap-0.5">
                         <button id="fatherBtnMobile" class="profile-btn-mobile flex-1 py-1.5 px-3 rounded-full text-xs font-semibold transition">
                             <span id="fatherLabelMobile">Father</span>
                         </button>
@@ -222,7 +247,7 @@
                 <!-- Left Column: Balance & Stats -->
                 <div class="desktop-column w-full lg:w-auto">
                     <!-- Shared Balance Card -->
-                    <div class="bg-gradient-to-br from-blue-500 to-blue-600 rounded-xl p-6 lg:p-4 text-white shadow-lg">
+                    <div class="bg-gradient-to-br from-primary-500 to-primary-600 rounded-xl p-6 lg:p-4 text-white shadow-lg">
                         <p class="text-xs opacity-90 mb-1">Shared Account Balance</p>
                         <h2 id="totalBalance" class="text-4xl lg:text-2xl font-bold mb-3 lg:mb-2 break-words">R$ 0,00</h2>
                         <div class="bg-white/10 rounded-lg p-3 lg:p-2 backdrop-blur-sm">
@@ -233,26 +258,26 @@
 
                     <!-- Monthly Summary Stats -->
                     <div class="stats-grid gap-4 lg:gap-2">
-                        <div class="bg-blue-50 border-2 border-blue-200 rounded-xl p-5 lg:p-3">
+                        <div class="bg-primary-50 border-2 border-primary-300 rounded-xl p-5 lg:p-3">
                             <div class="flex items-center gap-2 mb-2 lg:mb-1">
-                                <div class="w-2.5 lg:w-2 h-2.5 lg:h-2 bg-blue-500 rounded-full"></div>
+                                <div class="w-2.5 lg:w-2 h-2.5 lg:h-2 bg-primary-500 rounded-full"></div>
                                 <p class="text-xs font-semibold text-gray-700">Father</p>
                             </div>
-                            <p id="fatherTotal" class="text-3xl lg:text-xl font-bold text-blue-600 break-words">R$ 0,00</p>
+                            <p id="fatherTotal" class="text-3xl lg:text-xl font-bold text-primary-600 break-words">R$ 0,00</p>
                             <p class="text-xs text-gray-500 mt-1 lg:mt-0.5">Spent this month</p>
                         </div>
-                        <div class="bg-teal-50 border-2 border-teal-200 rounded-xl p-5 lg:p-3">
+                        <div class="bg-accent-50 border-2 border-accent-300 rounded-xl p-5 lg:p-3">
                             <div class="flex items-center gap-2 mb-2 lg:mb-1">
-                                <div class="w-2.5 lg:w-2 h-2.5 lg:h-2 bg-teal-500 rounded-full"></div>
+                                <div class="w-2.5 lg:w-2 h-2.5 lg:h-2 bg-accent-400 rounded-full"></div>
                                 <p class="text-xs font-semibold text-gray-700">Son</p>
                             </div>
-                            <p id="sonTotal" class="text-3xl lg:text-xl font-bold text-teal-600 break-words">R$ 0,00</p>
+                            <p id="sonTotal" class="text-3xl lg:text-xl font-bold text-accent-600 break-words">R$ 0,00</p>
                             <p class="text-xs text-gray-500 mt-1 lg:mt-0.5">Spent this month</p>
                         </div>
                     </div>
 
                     <!-- Quick Add Button (Desktop) -->
-                    <button id="addTransactionBtnDesktop" class="hidden lg:flex w-full bg-gradient-to-r from-blue-500 to-blue-600 text-white py-2.5 rounded-xl text-sm font-semibold shadow-lg hover:shadow-xl hover:scale-[1.02] active:scale-[0.98] transition-smooth items-center justify-center gap-2">
+                    <button id="addTransactionBtnDesktop" class="hidden lg:flex w-full bg-gradient-to-r from-accent-400 to-accent-500 text-white py-2.5 rounded-xl text-sm font-semibold shadow-lg hover:shadow-xl hover:scale-[1.02] active:scale-[0.98] transition-smooth items-center justify-center gap-2">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
                         </svg>
@@ -264,7 +289,7 @@
                 <div class="desktop-column mt-6 lg:mt-0 w-full">
                     <div class="bg-white border border-gray-200 rounded-xl p-5 lg:p-4 shadow-sm h-full desktop-scroll">
                         <h3 class="font-semibold mb-3 text-gray-800 text-base lg:text-sm flex items-center gap-2">
-                            <svg class="w-4 h-4 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <svg class="w-4 h-4 text-primary-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
                             </svg>
                             Spending by Category
@@ -295,7 +320,7 @@
             </div>
 
             <!-- Quick Add Button (Mobile) -->
-            <button id="addTransactionBtn" class="lg:hidden fixed bottom-6 right-6 w-14 h-14 bg-gradient-to-r from-blue-500 to-blue-600 text-white rounded-full font-semibold floating-btn hover:shadow-xl hover:scale-110 active:scale-95 transition-smooth touch-target flex items-center justify-center z-40">
+            <button id="addTransactionBtn" class="lg:hidden fixed bottom-6 right-6 w-14 h-14 bg-gradient-to-r from-accent-400 to-accent-500 text-white rounded-full font-semibold floating-btn hover:shadow-xl hover:scale-110 active:scale-95 transition-smooth touch-target flex items-center justify-center z-40">
                 <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
                 </svg>
@@ -351,7 +376,7 @@
                         Cancel
                     </button>
                     <button type="submit" 
-                        class="flex-1 py-3 bg-gradient-to-r from-blue-500 to-blue-600 text-white rounded-xl font-semibold hover:shadow-lg transition touch-target">
+                        class="flex-1 py-3 bg-gradient-to-r from-accent-400 to-accent-500 text-white rounded-xl font-semibold hover:shadow-lg transition touch-target">
                         Save
                     </button>
                 </div>
@@ -415,7 +440,7 @@
                         Cancel
                     </button>
                     <button type="submit" 
-                        class="flex-1 py-3 bg-gradient-to-r from-blue-500 to-blue-600 text-white rounded-xl font-semibold hover:shadow-lg transition touch-target">
+                        class="flex-1 py-3 bg-gradient-to-r from-accent-400 to-accent-500 text-white rounded-xl font-semibold hover:shadow-lg transition touch-target">
                         Save Changes
                     </button>
                 </div>
@@ -642,29 +667,29 @@
         // Profile Switcher
         function updateProfileUI() {
             // Desktop buttons
-            fatherBtn.classList.remove('bg-blue-500', 'text-white');
-            sonBtn.classList.remove('bg-teal-500', 'text-white');
+            fatherBtn.classList.remove('bg-primary-500', 'text-white');
+            sonBtn.classList.remove('bg-accent-400', 'text-white');
             fatherBtn.classList.add('text-gray-300');
             sonBtn.classList.add('text-gray-300');
             
             // Mobile buttons
             const fatherBtnMobile = document.getElementById('fatherBtnMobile');
             const sonBtnMobile = document.getElementById('sonBtnMobile');
-            fatherBtnMobile.classList.remove('bg-blue-500', 'text-white');
-            sonBtnMobile.classList.remove('bg-teal-500', 'text-white');
+            fatherBtnMobile.classList.remove('bg-primary-500', 'text-white');
+            sonBtnMobile.classList.remove('bg-accent-400', 'text-white');
             fatherBtnMobile.classList.add('text-gray-300');
             sonBtnMobile.classList.add('text-gray-300');
             
             if (currentUser === 'father') {
                 fatherBtn.classList.remove('text-gray-300');
-                fatherBtn.classList.add('bg-blue-500', 'text-white');
+                fatherBtn.classList.add('bg-primary-500', 'text-white');
                 fatherBtnMobile.classList.remove('text-gray-300');
-                fatherBtnMobile.classList.add('bg-blue-500', 'text-white');
+                fatherBtnMobile.classList.add('bg-primary-500', 'text-white');
             } else {
                 sonBtn.classList.remove('text-gray-300');
-                sonBtn.classList.add('bg-teal-500', 'text-white');
+                sonBtn.classList.add('bg-accent-400', 'text-white');
                 sonBtnMobile.classList.remove('text-gray-300');
-                sonBtnMobile.classList.add('bg-teal-500', 'text-white');
+                sonBtnMobile.classList.add('bg-accent-400', 'text-white');
             }
             
             // Update labels
@@ -828,7 +853,9 @@
             }
             
             transactionsList.innerHTML = transactions.map(txn => {
-                const color = txn.spender === 'father' ? 'blue' : 'teal';
+                const bgColor = txn.spender === 'father' ? 'bg-primary-100' : 'bg-accent-100';
+                const textColor = txn.spender === 'father' ? 'text-primary-600' : 'text-accent-600';
+                const borderColor = txn.spender === 'father' ? 'border-primary-300' : 'border-accent-300';
                 const spenderName = txn.spender === 'father' ? fatherName : sonName;
                 return `
                     <div class="bg-white border-2 border-gray-100 rounded-xl p-4 lg:p-3 hover:shadow-lg hover:border-gray-200 transition-all">
@@ -838,7 +865,7 @@
                                 <div class="flex-1 min-w-0">
                                     <div class="flex items-center gap-2 mb-0.5 flex-wrap">
                                         <span class="font-semibold text-gray-800 capitalize text-base lg:text-sm">${txn.category}</span>
-                                        <span class="px-2 py-0.5 bg-${color}-100 text-${color}-600 text-xs rounded-full flex-shrink-0">
+                                        <span class="px-2 py-0.5 ${bgColor} ${textColor} text-xs rounded-full flex-shrink-0 border ${borderColor}">
                                             ${txn.spender === 'father' ? '👨' : '👦'} ${spenderName}
                                         </span>
                                     </div>
@@ -851,8 +878,8 @@
                                     <p class="text-lg lg:text-base font-bold text-gray-800 whitespace-nowrap">${formatCurrency(txn.amount)}</p>
                                 </div>
                                 <div class="flex lg:flex-row flex-col gap-0.5">
-                                    <button onclick="editTransaction('${txn.id}')" class="p-1.5 lg:p-1 hover:bg-blue-50 rounded-lg transition-colors touch-target" title="Edit">
-                                        <svg class="w-5 h-5 lg:w-4 lg:h-4 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <button onclick="editTransaction('${txn.id}')" class="p-1.5 lg:p-1 hover:bg-primary-50 rounded-lg transition-colors touch-target" title="Edit">
+                                        <svg class="w-5 h-5 lg:w-4 lg:h-4 text-primary-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>
                                         </svg>
                                     </button>
@@ -916,8 +943,8 @@
             
             totalBalanceEl.textContent = formatCurrency(stats.balance);
             totalBalanceEl.parentElement.className = stats.balance < 0 
-                ? 'bg-gradient-to-br from-red-500 to-red-600 rounded-2xl p-6 text-white shadow-lg'
-                : 'bg-gradient-to-br from-blue-500 to-blue-600 rounded-2xl p-6 text-white shadow-lg';
+                ? 'bg-gradient-to-br from-red-500 to-red-600 rounded-xl p-6 lg:p-4 text-white shadow-lg'
+                : 'bg-gradient-to-br from-primary-500 to-primary-600 rounded-xl p-6 lg:p-4 text-white shadow-lg';
             
             fatherTotalEl.textContent = formatCurrency(stats.fatherTotal);
             sonTotalEl.textContent = formatCurrency(stats.sonTotal);
@@ -941,7 +968,7 @@
                                 <span class="text-sm lg:text-xs font-semibold text-gray-800">${formatCurrency(amount)}</span>
                             </div>
                             <div class="w-full bg-gray-200 rounded-full h-2.5 lg:h-2 overflow-hidden">
-                                <div class="bg-gradient-to-r from-blue-500 to-blue-600 h-2.5 lg:h-2 rounded-full transition-all duration-700 ease-out" 
+                                <div class="bg-gradient-to-r from-accent-400 to-accent-500 h-2.5 lg:h-2 rounded-full transition-all duration-700 ease-out" 
                                      style="width: ${percentage}%"></div>
                             </div>
                         </div>
